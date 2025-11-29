@@ -1,0 +1,14 @@
+services:
+  # Cron Job: ejecuta "node ping.mjs" según el schedule
+  - type: cron
+    name: keepalive-brandcaps-api
+    env: node
+    plan: starter         # o free si aplica a tu cuenta
+    schedule: "*/10 * * * *"  # cada 10 minutos
+    buildCommand: "npm ci"
+    startCommand: "npm start"
+    envVars:
+      - key: HEALTH_URL
+        sync: false       # la cargás en el dashboard de Render (Settings > Environment)
+      - key: TIMEOUT_MS
+        value: "8000"     # opcional
